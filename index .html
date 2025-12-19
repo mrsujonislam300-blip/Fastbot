@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Elite bKash Official</title>
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Monetag SDK -->
+    <script src='//libtl.com/sdk.js' data-zone='10246622' data-sdk='show_10246622'></script>
+    
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@300;400;500;600;700&display=swap');
+        
+        body {
+            font-family: 'Hind Siliguri', sans-serif;
+            background-color: #f3f4f6;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        .bkash-header {
+            background-color: #e2136e;
+            color: white;
+            padding: 25px 20px 25px 20px;
+            border-bottom-left-radius: 25px;
+            border-bottom-right-radius: 25px;
+            flex-shrink: 0;
+            z-index: 50;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        .balance-tap-box {
+            background: white;
+            border-radius: 50px;
+            padding: 6px 16px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            width: fit-content;
+            margin-top: 10px;
+            cursor: pointer;
+        }
+
+        .scrolling-body {
+            flex: 1;
+            overflow-y: auto;
+            padding: 20px 15px 130px 15px;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .action-card {
+            background: white;
+            border-radius: 12px;
+            padding: 15px 10px;
+            text-align: center;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+            border: 1px solid #f0f0f0;
+        }
+        .action-card:active { transform: scale(0.96); }
+
+        .footer-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: white;
+            display: flex;
+            justify-content: space-around;
+            padding: 10px 0 25px 0;
+            border-top: 1px solid #eee;
+            z-index: 100;
+        }
+
+        .nav-link {
+            text-align: center;
+            color: #9ca3af;
+            font-size: 11px;
+            font-weight: 600;
+            flex: 1;
+        }
+        .nav-link.active { color: #e2136e; }
+
+        .custom-input {
+            width: 100%;
+            padding: 14px;
+            background: #f9fafb;
+            border: 1px solid #e5e7eb;
+            border-radius: 12px;
+            margin-bottom: 12px;
+            outline: none;
+        }
+
+        .scrolling-banner {
+            background: white;
+            padding: 8px;
+            border-radius: 10px;
+            margin-top: 15px;
+            overflow: hidden;
+            white-space: nowrap;
+            border: 1px dashed #e2136e;
+        }
+
+        .marquee-text {
+            display: inline-block;
+            padding-left: 100%;
+            animation: marquee 15s linear infinite;
+            color: #e2136e;
+            font-weight: bold;
+            font-size: 13px;
+        }
+
+        @keyframes marquee {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(-100%, 0); }
+        }
+
+        .policy-section {
+            background: #fff;
+            border-radius: 15px;
+            padding: 15px;
+            margin-top: 20px;
+            border: 1px solid #ffe4f1;
+        }
+    </style>
+</head>
+<body>
+<!-- Header -->
+    <div class="bkash-header">
+        <div class="flex justify-between items-center">
+            <div class="flex items-center gap-3">
+                <img id="u-photo-top" src="" class="w-12 h-12 rounded-full border-2 border-white object-cover bg-gray-100">
+                <div>
+                    <h2 id="u-name-top" class="text-[14px] font-bold">ইউজার</h2>
+                    <div onclick="tapForBalance()" class="balance-tap-box shadow-sm">
+                        <img src="https://img.icons8.com/color/48/000000/taka.png" class="w-4 h-4">
+                        <span id="bal-label" class="text-[#e2136e] text-[12px] font-bold">ব্যালেন্স দেখুন</span>
+                    </div>
+                </div>
+            </div>
+            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/8a/Bkash_logo.svg/1200px-Bkash_logo.svg.png" class="h-6">
+        </div>
+    </div>
+
+    <div class="scrolling-body">
+        
+        <!-- HOME PAGE -->
+        <div id="page-home">
+            <div class="grid grid-cols-3 gap-3 mb-6">
+                <div onclick="watchMonetagAd()" class="action-card cursor-pointer">
+                    <img src="https://img.icons8.com/fluency/48/000000/video.png" class="w-8 h-8 mx-auto mb-2">
+                    <p class="text-[11px] font-bold">ভিডিও দেখুন</p>
+                </div>
+                <div onclick="switchTab('wallet')" class="action-card cursor-pointer">
+                    <img src="https://img.icons8.com/fluency/48/000000/atm.png" class="w-8 h-8 mx-auto mb-2">
+                    <p class="text-[11px] font-bold">উইথড্র করুন</p>
+                </div>
+                <div onclick="copyRefLink()" class="action-card cursor-pointer">
+                    <img src="https://img.icons8.com/fluency/48/000000/add-user-group-man-man.png" class="w-8 h-8 mx-auto mb-2">
+                    <p class="text-[11px] font-bold">রেফার করুন</p>
+                </div>
+            </div>
+
+            <div class="bg-white p-5 rounded-xl shadow-sm border-l-4 border-[#e2136e] flex justify-between items-center mb-4">
+                <div>
+                    <p class="text-[10px] text-gray-400 font-bold uppercase">কাজের লিমিট</p>
+                    <h3 class="text-xl font-black text-gray-800"><span id="task-left-num">50</span> / 50 বাকি</h3>
+                </div>
+                <div class="text-right">
+                    <p class="text-[11px] font-bold text-[#e2136e]">বোনাস</p>
+                    <p class="text-xs font-black">৳০.১৫ - ০.৩০</p>
+                </div>
+            </div>
+
+            <div onclick="window.open('https://t.me/tvftig', '_blank')" class="bg-white p-4 rounded-xl flex items-center gap-4 border border-gray-50 shadow-sm mb-4 cursor-pointer">
+                <div class="bg-blue-50 p-2 rounded-lg">
+                    <img src="https://img.icons8.com/fluency/48/000000/telegram-app.png" class="w-7 h-7">
+                </div>
+                <div>
+                    <h4 class="text-sm font-bold">পেমেন্ট প্রুফ চ্যানেল</h4>
+                    <p class="text-[10px] text-gray-500">এখানে ক্লিক করে পেমেন্ট প্রুফ দেখে নিন</p>
+                </div>
+            </div>
+
+            <div class="scrolling-banner shadow-sm mb-4">
+                <div class="marquee-text">
+                    সবাই নিয়ম মেনে ভিডিও দেখুন। ১৫০ টাকা হলে সরাসরি উইথড্র দিন। পেমেন্ট রিকোয়েস্ট সাবমিট করলে আমাদের অ্যাডমিন ২৪ ঘণ্টার মধ্যে পেমেন্ট কমপ্লিট করবে।
+                </div>
+            </div>
+
+            <div onclick="copyRefLink()" class="bg-gradient-to-br from-[#e2136e] to-pink-500 p-6 rounded-2xl text-white relative overflow-hidden shadow-md active:scale-95 transition-all mb-4 cursor-pointer">
+                <div class="relative z-10">
+                    <h4 class="text-lg font-black italic leading-tight">বন্ধুদের রেফার করুন!</h4>
+                    <p class="text-[11px] opacity-90 mt-1 max-w-[200px]">প্রতি সফল রেফারে ২ টাকা বোনাস পান। আপনার লিঙ্ক শেয়ার করুন।</p>
+                    <button class="mt-4 bg-white text-[#e2136e] px-5 py-2 rounded-full text-[10px] font-black uppercase">লিঙ্ক কপি করুন</button>
+                </div>
+                <img src="https://img.icons8.com/fluency/96/000000/gift.png" class="absolute -right-4 -bottom-4 w-28 h-28 opacity-20">
+            </div>
+
+            <div class="policy-section">
+                <h5 class="text-[#e2136e] font-bold text-[11px] mb-2 flex items-center gap-1">
+                    <img src="https://img.icons8.com/material-rounded/24/e2136e/info.png" class="w-3 h-3">
+                    উইথড্র পলিসি
+                </h5>
+                <p class="text-[10px] text-gray-400 leading-tight">• মিনিমাম উইথড্র ১৫০ টাকা।<br>• উইথড্র করার আগে আপনার টেলিগ্রাম আপডেট রাখুন।<br>• সঠিক মোবাইল নম্বর না দিলে টাকা পাওয়া যাবে না।</p>
+            </div>
+        </div>
+        <!-- WALLET PAGE -->
+        <div id="page-wallet" class="hidden">
+            <div class="bg-white p-6 rounded-2xl shadow-sm">
+                <h3 class="font-bold text-gray-800 text-lg mb-6 flex items-center gap-2">
+                    <img src="https://img.icons8.com/fluency/48/000000/money-transfer.png" class="w-6 h-6">
+                    পেমেন্ট রিকোয়েস্ট
+                </h3>
+                <div class="flex gap-2 mb-5 bg-gray-50 p-1 rounded-xl">
+                    <button id="met-bkash" onclick="setMet('bKash')" class="flex-1 py-3 rounded-lg text-xs font-bold bg-[#e2136e] text-white">bKash</button>
+                    <button id="met-nagad" onclick="setMet('Nagad')" class="flex-1 py-3 rounded-lg text-xs font-bold text-gray-400">Nagad</button>
+                </div>
+                <input type="number" id="w-num" placeholder="বিকাশ/নগদ নম্বর দিন" class="custom-input">
+                <input type="number" id="w-amt" placeholder="টাকার পরিমাণ (মিনিমাম ১৫০)" class="custom-input">
+                <button onclick="payoutReq()" class="w-full bg-[#e2136e] text-white py-4 rounded-xl font-bold shadow-lg flex items-center justify-center gap-2 mb-6 active:scale-95 transition-all">
+                    <img src="https://img.icons8.com/ios-filled/50/ffffff/send.png" class="w-4 h-4">
+                    সাবমিট করুন
+                </button>
+
+                <div class="bg-gray-50 p-4 rounded-xl border border-dashed border-pink-200">
+                    <h6 class="text-[#e2136e] font-bold text-[10px] mb-2 uppercase">উইথড্র করার নিয়ম:</h6>
+                    <ul class="text-[10px] text-gray-500 space-y-1">
+                        <li>১. আপনার ব্যালেন্স অবশ্যই ১৫০ টাকার উপরে হতে হবে।</li>
+                        <li>২. সাবমিট করলে টেলিগ্রামে অটোমেটিক মেসেজ চলে যাবে।</li>
+                        <li>৩. ভুল নম্বর দিলে কর্তৃপক্ষ দায়ী নয়।</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- PROFILE PAGE -->
+        <div id="page-profile" class="hidden">
+            <div class="bg-white p-6 rounded-2xl shadow-sm text-center mb-4">
+                <div class="relative w-20 h-20 mx-auto mb-4">
+                    <img id="p-photo-img" src="" class="w-full h-full rounded-full object-cover border-2 border-pink-100">
+                    <label class="absolute bottom-0 right-0 bg-[#e2136e] p-1.5 rounded-full border-2 border-white cursor-pointer">
+                        <img src="https://img.icons8.com/ios-glyphs/30/ffffff/camera.png" class="w-3 h-3">
+                        <input type="file" id="p-upload-input" accept="image/*" class="hidden">
+                    </label>
+                </div>
+                <input type="text" id="p-name-input" class="custom-input text-center font-bold text-sm py-2 mb-2" placeholder="আপনার নাম">
+                <button onclick="saveProfileData()" class="w-full py-2.5 bg-gray-800 text-white rounded-xl font-bold text-[10px] uppercase active:scale-95 transition-all">প্রোফাইল আপডেট করুন</button>
+            </div>
+            <div class="bg-white p-5 rounded-2xl shadow-sm">
+                <h4 class="font-bold text-sm mb-4 border-b pb-2">লেনদেন হিস্ট্রি</h4>
+                <div id="hist-list-box" class="space-y-3">
+                    <p class="text-[11px] text-gray-400 text-center py-4">কোনো রেকর্ড পাওয়া যায়নি</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navigation Footer -->
+    <div class="footer-nav shadow-inner">
+        <div onclick="switchTab('home')" id="nav-home" class="nav-link active cursor-pointer">
+            <img src="https://img.icons8.com/material-rounded/48/e2136e/home.png" id="img-home" class="w-6 h-6 mx-auto mb-1">
+            <span>হোম</span>
+        </div>
+        <div onclick="switchTab('wallet')" id="nav-wallet" class="nav-link cursor-pointer">
+            <img src="https://img.icons8.com/material-rounded/48/9ca3af/wallet.png" id="img-wallet" class="w-6 h-6 mx-auto mb-1">
+            <span>ওয়ালেট</span>
+        </div>
+        <div onclick="switchTab('profile')" id="nav-profile" class="nav-link cursor-pointer">
+            <img src="https://img.icons8.com/material-rounded/48/9ca3af/user-male-circle.png" id="img-profile" class="w-6 h-6 mx-auto mb-1">
+            <span>প্রোফাইল</span>
+        </div>
+    </div>
+
+    <script>
+        // Database to store individual user data locally
+        const DB_NAME = "EliteEarn_User_Local_DB";
+        let db;
+        let state = { balance: 0, tasks: 0, date: "", name: "ইউজার", photo: "", history: [] };
+        
+        const request = indexedDB.open(DB_NAME, 1);
+        request.onupgradeneeded = (e) => e.target.result.createObjectStore("app");
+        request.onsuccess = (e) => { 
+            db = e.target.result; 
+            loadData(); 
+        };
+
+        function save() { 
+            if(!db) return;
+            const tx = db.transaction("app", "readwrite"); 
+            tx.objectStore("app").put(state, "data"); 
+        }
+
+        function loadData() {
+            const tx = db.transaction("app", "readonly");
+            const get = tx.objectStore("app").get("data");
+            get.onsuccess = () => {
+                if(get.result) state = get.result;
+                init();
+            };
+        }
+
+        let activeMet = 'bKash';
+        const tg = window.Telegram.WebApp;
+        tg.expand();
+        const tgUser = tg.initDataUnsafe.user || { id: "000000", first_name: "ইউজার" };
+
+        function init() {
+            const now = new Date().toLocaleDateString();
+            // Reset task count every new day
+            if(state.date !== now) { 
+                state.tasks = 0; 
+                state.date = now; 
+                save(); 
+            }
+            if(!state.name || state.name === "ইউজার") state.name = tgUser.first_name;
+            if(!state.photo) state.photo = `https://ui-avatars.com/api/?name=${state.name}&background=e2136e&color=fff`;
+            refresh();
+        }
+        function renderHist() {
+            const box = document.getElementById('hist-list-box');
+            if(!state.history || state.history.length === 0) {
+                box.innerHTML = '<p class="text-[11px] text-gray-400 text-center py-4">কোনো রেকর্ড পাওয়া যায়নি</p>';
+                return;
+            }
+            box.innerHTML = state.history.slice().reverse().map(h => `
+                <div class="flex justify-between items-center py-2 border-b border-gray-50 last:border-0">
+                    <div><p class="text-[11px] font-bold text-gray-700">${h.title}</p><p class="text-[9px] text-gray-400">${h.time}</p></div>
+                    <p class="text-xs font-black ${h.amt.startsWith('+') ? 'text-green-500' : 'text-red-500'}">${h.amt}</p>
+                </div>
+            `).join('');
+        }
+
+        let balShow = false;
+        window.tapForBalance = () => {
+            if(balShow) return; 
+            balShow = true;
+            document.getElementById('bal-label').innerText = "৳ " + state.balance.toFixed(2);
+            setTimeout(() => { 
+                document.getElementById('bal-label').innerText = "ব্যালেন্স দেখুন"; 
+                balShow = false; 
+            }, 3000);
+        };
+
+        window.watchMonetagAd = () => {
+            if(state.tasks >= 50) return alert("আজকের লিমিট শেষ!");
+            if(typeof show_10246622 === 'function') {
+                show_10246622().then(() => {
+                    const bonus = (Math.random() * (0.30 - 0.15) + 0.15);
+                    state.balance += bonus;
+                    state.tasks += 1; // Increment task done count
+                    state.history.push({ 
+                        title: "ভিডিও বোনাস", 
+                        time: new Date().toLocaleTimeString(), 
+                        amt: "+৳" + bonus.toFixed(2) 
+                    });
+                    if(state.history.length > 20) state.history.shift();
+                    save(); refresh(); 
+                    alert(`৳${bonus.toFixed(2)} যোগ হয়েছে! বাকি আছে ${50 - state.tasks}টি।`);
+                }).catch(e => alert("অ্যাড লোড হয়নি, আবার চেষ্টা করুন।"));
+            } else {
+                alert("অ্যাড সিস্টেম লোড হচ্ছে...");
+            }
+        };
+
+        window.switchTab = (t) => {
+            document.getElementById('page-home').classList.toggle('hidden', t !== 'home');
+            document.getElementById('page-wallet').classList.toggle('hidden', t !== 'wallet');
+            document.getElementById('page-profile').classList.toggle('hidden', t !== 'profile');
+            
+            document.getElementById('nav-home').className = t === 'home' ? 'nav-link active' : 'nav-link';
+            document.getElementById('nav-wallet').className = t === 'wallet' ? 'nav-link active' : 'nav-link';
+            document.getElementById('nav-profile').className = t === 'profile' ? 'nav-link active' : 'nav-link';
+            
+            document.getElementById('img-home').src = t === 'home' ? 'https://img.icons8.com/material-rounded/48/e2136e/home.png' : 'https://img.icons8.com/material-rounded/48/9ca3af/home.png';
+            document.getElementById('img-wallet').src = t === 'wallet' ? 'https://img.icons8.com/material-rounded/48/e2136e/wallet.png' : 'https://img.icons8.com/material-rounded/48/9ca3af/wallet.png';
+            document.getElementById('img-profile').src = t === 'profile' ? 'https://img.icons8.com/material-rounded/48/e2136e/user-male-circle.png' : 'https://img.icons8.com/material-rounded/48/9ca3af/user-male-circle.png';
+        };
+
+        window.setMet = (m) => {
+            activeMet = m;
+            document.getElementById('met-bkash').className = m === 'bKash' ? 'flex-1 py-3 rounded-lg text-xs font-bold bg-[#e2136e] text-white' : 'flex-1 py-3 rounded-lg text-xs font-bold text-gray-400';
+            document.getElementById('met-nagad').className = m === 'Nagad' ? 'flex-1 py-3 rounded-lg text-xs font-bold bg-[#e2136e] text-white' : 'flex-1 py-3 rounded-lg text-xs font-bold text-gray-400';
+        };
+
+        window.payoutReq = () => {
+            const num = document.getElementById('w-num').value;
+            const amt = parseFloat(document.getElementById('w-amt').value);
+            if(!num || num.length < 11) return alert("সঠিক মোবাইল নম্বর দিন!");
+            if(isNaN(amt) || amt < 150) return alert("মিনিমাম ১৫০ টাকা!");
+            if(state.balance < amt) return alert("আপনার ব্যালেন্স পর্যাপ্ত নয়।");
+            
+            const adminContact = "8801836364982"; 
+            const msg = `Withdraw Request\nID: ${tgUser.id}\nName: ${state.name}\nMethod: ${activeMet}\nPhone: ${num}\nAmount: ৳${amt}`;
+            
+            window.open(`https://t.me/+${adminContact}?text=${encodeURIComponent(msg)}`, '_blank');
+            
+            state.balance -= amt;
+            state.history.push({ 
+                title: "উইথড্র রিকোয়েস্ট (" + activeMet + ")", 
+                time: new Date().toLocaleTimeString(), 
+                amt: "-৳" + amt.toFixed(2) 
+            });
+            if(state.history.length > 20) state.history.shift();
+            save(); refresh();
+            alert("আপনার রিকোয়েস্ট পাঠানো হয়েছে!");
+        };
+
+        document.getElementById('p-upload-input').onchange = (e) => {
+            if(!e.target.files[0]) return;
+            const reader = new FileReader();
+            reader.onload = () => { 
+                state.photo = reader.result; 
+                save(); refresh(); 
+            };
+            reader.readAsDataURL(e.target.files[0]);
+        };
+
+        window.saveProfileData = () => {
+            const n = document.getElementById('p-name-input').value;
+            if(n) { 
+                state.name = n; 
+                save(); refresh(); 
+                alert("প্রোফাইল আপডেট হয়েছে!"); 
+            }
+        };
+
+        window.copyRefLink = () => {
+            const link = `${window.location.href.split('?')[0]}?ref=${tgUser.id}`;
+            const el = document.createElement('textarea'); 
+            el.value = link; 
+            document.body.appendChild(el);
+            el.select(); 
+            document.execCommand('copy'); 
+            document.body.removeChild(el); 
+            alert("রেফার লিঙ্ক কপি হয়েছে!");
+        };
+    </script>
+</body>
+</html>
